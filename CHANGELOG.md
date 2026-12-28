@@ -2,6 +2,12 @@
 
 All notable changes to `@homebridge-plugins/homebridge-hdhomerun` will be documented in this file.
 
+## v1.0.4 (Pending Release)
+
+### Changed
+
+- fix(dashboard): keep homebridge running when the port does not exist
+
 ## v1.0.3 (2026-12-27)
 
 ### Changed
