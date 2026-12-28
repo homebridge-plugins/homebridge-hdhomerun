@@ -146,6 +146,12 @@ function createMatter({ enabled = true } = {}) {
     registerCalls: 0,
     async registerPlatformAccessories(plugin, platform, list) {
       matter.registerCalls++
+      if (matter.startFailed) {
+        throw new Error('the Matter server for this bridge failed to start')
+      }
+      if (matter.externalsOnly) {
+        return // Homebridge drops it, and the call still resolves
+      }
       for (const a of list) {
         const existing = store.get(a.UUID)
         if (existing?.restored) {
@@ -239,6 +245,7 @@ function createApi(storage, { matter } = {}) {
     api.serverVersion = '2.5.0'
     api.isMatterAvailable = () => true
     api.isMatterEnabled = () => matter.enabled
+    api.isMatterExternalsOnly = () => !!matter.externalsOnly
     api.versionGreaterOrEqual = () => true
   }
   return api

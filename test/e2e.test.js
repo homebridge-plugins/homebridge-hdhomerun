@@ -1106,6 +1106,76 @@ describe('end to end', () => {
     mock7.stop()
   }, 180_000)
 
+  it('keeps the HomeKit accessories when Matter is on but cannot publish', async () => {
+    const mock = createMock({ port: HTTP + 9 })
+    await mock.start()
+    const cfg = {
+      appleHome: 'homekit',
+      devices: [
+        { host: `127.0.0.1:${HTTP + 9}`, name: 'Lounge HDHomeRun' },
+      ],
+      discovery: false,
+      pollSeconds: 2,
+      guide: false,
+      dashboard: { enabled: false },
+      channelsDvr: { enabled: false },
+      combined: { onDelaySeconds: 0, offDelaySeconds: 0 },
+    }
+    const storage = fs.mkdtempSync(path.join(os.tmpdir(), 'hdhr-test-'))
+    const run = (appleHome, matter, cached = []) => {
+      const api = createApi(storage, { matter })
+      plugin(api)
+      const log = createLog()
+      const platform = new api.Platform(log, { ...cfg, appleHome }, api)
+      for (const a of cached) {
+        api.registered.push(a)
+        platform.configureAccessory(a)
+      }
+      api.emit('didFinishLaunching')
+      return { api, log }
+    }
+    const watch = tuners => fetch(`http://127.0.0.1:${HTTP + 9}/mock`, {
+      method: 'POST',
+      body: JSON.stringify({ tuners }),
+    })
+
+    const seed = run('homekit')
+    ok(await waitFor(() => seed.api.registered.length === 2), 'TV In Use and the HDHomeRun on HomeKit')
+    const cached = [...seed.api.registered]
+    const tvOn = () => cached.find(a => a.context.kind === 'combined')
+      .getServiceById(Service.Switch, 'combined')
+      .value(Characteristic.On)
+    seed.api.emit('shutdown')
+
+    for (const appleHome of ['matter', 'matterOnly']) {
+      for (const problem of ['externalsOnly', 'startFailed']) {
+        const what = `${appleHome}, ${problem}`
+        const matter = Object.assign(createMatter(), { [problem]: true })
+        await watch([null, null])
+        const { api, log } = run(appleHome, matter, cached)
+        ok(await waitFor(() => tvOn() === false), `${what}: off while nothing is watched`)
+        await watch([
+          { ch: '1', client: '192.168.1.20' },
+          null,
+        ])
+        ok(await waitFor(() => tvOn() === true), `${what}: TV In Use still works on HomeKit`)
+        ok(cached.every(a => api.registered.includes(a)), `${what}: nothing removed from HomeKit`)
+        ok(!log.lines.some(l => l.includes('removing')), `${what}: and nothing logged as removed`)
+        api.emit('shutdown')
+      }
+    }
+
+    const matter = createMatter()
+    const { api } = run('matter', matter, cached)
+    ok(await waitFor(() => matter.store.size === 1), 'Matter works again: TV In Use on Matter')
+    ok(
+      await waitFor(() => api.registered.length === 1 && api.registered[0].context.deviceId),
+      'then the HomeKit TV In Use is removed, and the HDHomeRun stays',
+    )
+    api.emit('shutdown')
+    mock.stop()
+  }, 60_000)
+
   it('matter only', async () => {
     const services4 = createServices({ port: 18203 })
     await services4.start()
@@ -1160,8 +1230,9 @@ describe('end to end', () => {
     }
     for (const a of cachedM) p16.configureMatterAccessory(a)
     api16.emit('didFinishLaunching')
-    ok(api16.registered.length === 0, 'Matter only: HomeKit accessories removed, nothing on HomeKit')
+    ok(api16.registered.length === hapCached.length, 'Matter only: HomeKit accessories kept until the Matter ones are there')
     ok(await waitFor(() => names().length === 3), `on Matter: ${names().join(', ')}`)
+    ok(await waitFor(() => api16.registered.length === 0), 'then removed, nothing on HomeKit')
     const tv = byName('TV In Use')
     const poor = byName('Lounge HDHomeRun Poor Reception')
     const online = byName('Lounge HDHomeRun Online')
