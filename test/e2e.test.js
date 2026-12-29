@@ -12,6 +12,7 @@ import { EnergyMeter } from '../lib/energy.js'
 import { Guide } from '../lib/guide.js'
 import * as hdhr from '../lib/hdhr.js'
 import plugin from '../lib/index.js'
+import { pairingWait } from '../lib/matter-pairing.js'
 import { MatterPublisher } from '../lib/matter.js'
 import { DeviceMonitor } from '../lib/monitor.js'
 import { OnlineAccessory } from '../lib/online-accessory.js'
@@ -1164,6 +1165,19 @@ describe('end to end', () => {
         api.emit('shutdown')
       }
     }
+
+    // published, but nobody has added the Matter bridge to the Home app
+    const waitBefore = { ...pairingWait }
+    Object.assign(pairingWait, { tries: 5, everyMs: 200 })
+    for (const appleHome of ['matter', 'matterOnly']) {
+      const matter = Object.assign(createMatter(), { controllers: 0 })
+      const { api, log } = run(appleHome, matter, cached)
+      ok(await waitFor(() => log.lines.some(l => l.includes('are kept, as the Matter bridge'))), `${appleHome}, not paired: says why they are kept`)
+      ok(matter.store.size > 0, `${appleHome}, not paired: on Matter`)
+      ok(cached.every(a => api.registered.includes(a)), `${appleHome}, not paired: nothing removed from HomeKit`)
+      api.emit('shutdown')
+    }
+    Object.assign(pairingWait, waitBefore)
 
     const matter = createMatter()
     const { api } = run('matter', matter, cached)

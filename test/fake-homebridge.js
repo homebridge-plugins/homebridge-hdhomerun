@@ -2,6 +2,8 @@
 
 import crypto from 'node:crypto'
 import { EventEmitter } from 'node:events'
+import fs from 'node:fs'
+import path from 'node:path'
 import process from 'node:process'
 
 class Characteristic {
@@ -218,6 +220,23 @@ function createMatter({ enabled = true } = {}) {
   return matter
 }
 
+/** Writes what Homebridge keeps for a Matter bridge that is online, and paired or not. */
+function setMatterBridge(storage, fabricCount) {
+  const dir = path.join(storage, 'matter', '0E1122334455')
+  fs.mkdirSync(dir, { recursive: true })
+  fs.writeFileSync(path.join(storage, 'config.json'), JSON.stringify({
+    bridge: { username: '0E:11:22:33:44:55' },
+    platforms: [
+      { platform: 'HDHomeRun' },
+    ],
+  }))
+  fs.writeFileSync(path.join(dir, 'commissioning.json'), JSON.stringify({
+    commissioned: fabricCount > 0,
+    fabricCount,
+    fabrics: Array.from({ length: fabricCount }, () => ({ rootVendorId: 0x1349 })), // Apple Home
+  }))
+}
+
 function createApi(storage, { matter } = {}) {
   const api = new EventEmitter()
   api.hap = {
@@ -230,6 +249,7 @@ function createApi(storage, { matter } = {}) {
   api.platformAccessory = PlatformAccessory
   api.user = {
     storagePath: () => storage,
+    configPath: () => path.join(storage, 'config.json'),
   }
   api.registered = []
   api.registerPlatform = (plugin, name, cls) => {
@@ -241,6 +261,7 @@ function createApi(storage, { matter } = {}) {
     api.registered = api.registered.filter(a => !list.includes(a))
   }
   if (matter) {
+    setMatterBridge(storage, matter.controllers ?? 1)
     api.matter = matter
     api.serverVersion = '2.5.0'
     api.isMatterAvailable = () => true

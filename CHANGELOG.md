@@ -8,6 +8,7 @@ All notable changes to `@homebridge-plugins/homebridge-hdhomerun` will be docume
 
 - fix(matter): keep the homekit accessories until the matter ones are really published
 - docs: add the certified by homebridge badge to the readme
+- fix(matter): keep the homekit accessories until the matter bridge is online and in apple home
 
 ## v1.0.4 (2026-12-28)
 
