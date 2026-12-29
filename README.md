@@ -9,6 +9,7 @@ Homebridge plugin to show SiliconDust HDHomeRun tuners and Channels DVR in Apple
 
 [![npm](https://img.shields.io/npm/v/@homebridge-plugins/homebridge-hdhomerun/latest?label=latest)](https://www.npmjs.com/package/@homebridge-plugins/homebridge-hdhomerun)
 [![npm](https://img.shields.io/npm/v/@homebridge-plugins/homebridge-hdhomerun/beta?label=beta)](https://github.com/homebridge-plugins/homebridge-hdhomerun/wiki/Beta-Version)<br>
+[![certified-by-homebridge](https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/homebridge/plugins/latest/assets/badges/@homebridge-plugins/homebridge-hdhomerun.json&style=flat)](https://github.com/homebridge/plugins/wiki/Certified-by-Homebridge)<br>
 [![npm](https://img.shields.io/npm/dt/@homebridge-plugins/homebridge-hdhomerun)](https://www.npmjs.com/package/@homebridge-plugins/homebridge-hdhomerun)
 [![Discord](https://img.shields.io/discord/432663330281226270?color=728ED5&logo=discord&label=hb-discord)](https://discord.gg/bHjKNkN)
 

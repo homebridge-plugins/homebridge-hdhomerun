@@ -7,6 +7,7 @@ All notable changes to `@homebridge-plugins/homebridge-hdhomerun` will be docume
 ### Changed
 
 - fix(matter): keep the homekit accessories until the matter ones are really published
+- docs: add the certified by homebridge badge to the readme
 
 ## v1.0.4 (2026-12-28)
 
