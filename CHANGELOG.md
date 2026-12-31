@@ -12,6 +12,7 @@ All notable changes to `@homebridge-plugins/homebridge-hdhomerun` will be docume
 - fix(ui): give the settings page the same look as in the other plugins
 - chore(github): use the default code scanning of github, without a workflow file
 - chore(lint): turn off three old rules for vue files
+- chore(deps): dependency updates
 
 ## v1.0.6 (2026-12-31)
 
