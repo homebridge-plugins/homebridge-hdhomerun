@@ -503,119 +503,124 @@
       "buttonText": "Add HDHomeRun",
       "items": [
         {
-          "type": "flex",
-          "flex-flow": "row wrap",
-          "items": [
-            "devices[].name",
-            "devices[].host",
-            "devices[].deviceId"
-          ]
-        },
-        {
           "type": "fieldset",
-          "title": "HomeKit",
-          "expandable": true,
           "items": [
-            "devices[].homekit",
             {
-              "type": "fieldset",
-              "title": "Separate switches",
-              "condition": {
-                "functionBody": "return model.homekitLayout === 'separate';"
-              },
+              "type": "flex",
+              "flex-flow": "row wrap",
               "items": [
-                "devices[].sensorType",
-                "devices[].tunerSensors",
-                {
-                  "key": "devices[].tuners",
-                  "type": "checkboxes",
-                  "titleMap": [
-                    {
-                      "value": 1,
-                      "name": "Tuner 1"
-                    },
-                    {
-                      "value": 2,
-                      "name": "Tuner 2"
-                    },
-                    {
-                      "value": 3,
-                      "name": "Tuner 3"
-                    },
-                    {
-                      "value": 4,
-                      "name": "Tuner 4"
-                    },
-                    {
-                      "value": 5,
-                      "name": "Tuner 5"
-                    },
-                    {
-                      "value": 6,
-                      "name": "Tuner 6"
-                    },
-                    {
-                      "value": 7,
-                      "name": "Tuner 7"
-                    },
-                    {
-                      "value": 8,
-                      "name": "Tuner 8"
-                    }
-                  ]
-                },
-                "devices[].anyTunerSensor",
-                "devices[].allBusySensor"
+                "devices[].name",
+                "devices[].host",
+                "devices[].deviceId"
               ]
             },
-            "devices[].onlineSensor"
-          ]
-        },
-        {
-          "type": "fieldset",
-          "title": "Ignore channel surfing (separate switches)",
-          "expandable": true,
-          "items": [
             {
-              "type": "flex",
-              "flex-flow": "row wrap",
+              "type": "fieldset",
+              "title": "HomeKit",
+              "expandable": true,
               "items": [
-                "devices[].onDelaySeconds",
-                "devices[].offDelaySeconds"
+                "devices[].homekit",
+                {
+                  "type": "fieldset",
+                  "title": "Separate switches",
+                  "condition": {
+                    "functionBody": "return model.homekitLayout === 'separate';"
+                  },
+                  "items": [
+                    "devices[].sensorType",
+                    "devices[].tunerSensors",
+                    {
+                      "key": "devices[].tuners",
+                      "type": "checkboxes",
+                      "titleMap": [
+                        {
+                          "value": 1,
+                          "name": "Tuner 1"
+                        },
+                        {
+                          "value": 2,
+                          "name": "Tuner 2"
+                        },
+                        {
+                          "value": 3,
+                          "name": "Tuner 3"
+                        },
+                        {
+                          "value": 4,
+                          "name": "Tuner 4"
+                        },
+                        {
+                          "value": 5,
+                          "name": "Tuner 5"
+                        },
+                        {
+                          "value": 6,
+                          "name": "Tuner 6"
+                        },
+                        {
+                          "value": 7,
+                          "name": "Tuner 7"
+                        },
+                        {
+                          "value": 8,
+                          "name": "Tuner 8"
+                        }
+                      ]
+                    },
+                    "devices[].anyTunerSensor",
+                    "devices[].allBusySensor"
+                  ]
+                },
+                "devices[].onlineSensor"
               ]
-            }
-          ],
-          "condition": {
-            "functionBody": "return model.homekitLayout === 'separate';"
-          }
-        },
-        {
-          "type": "fieldset",
-          "title": "Poor reception alert",
-          "expandable": true,
-          "items": [
-            "devices[].poorReceptionSensor",
+            },
             {
-              "type": "flex",
-              "flex-flow": "row wrap",
+              "type": "fieldset",
+              "title": "Ignore channel surfing (separate switches)",
+              "expandable": true,
               "items": [
-                "devices[].poorReceptionThreshold",
-                "devices[].poorReceptionMinutes"
+                {
+                  "type": "flex",
+                  "flex-flow": "row wrap",
+                  "items": [
+                    "devices[].onDelaySeconds",
+                    "devices[].offDelaySeconds"
+                  ]
+                }
+              ],
+              "condition": {
+                "functionBody": "return model.homekitLayout === 'separate';"
+              }
+            },
+            {
+              "type": "fieldset",
+              "title": "Poor reception alert",
+              "expandable": true,
+              "items": [
+                "devices[].poorReceptionSensor",
+                {
+                  "type": "flex",
+                  "flex-flow": "row wrap",
+                  "items": [
+                    "devices[].poorReceptionThreshold",
+                    "devices[].poorReceptionMinutes"
+                  ]
+                }
               ]
-            }
-          ]
-        },
-        {
-          "type": "fieldset",
-          "title": "Estimated energy",
-          "expandable": true,
-          "items": [
+            },
             {
-              "type": "flex",
-              "flex-flow": "row wrap",
+              "type": "fieldset",
+              "title": "Estimated energy",
+              "expandable": true,
               "items": [
-                "devices[].idleWatts",
-                "devices[].tunerWatts"
+                {
+                  "type": "flex",
+                  "flex-flow": "row wrap",
+                  "items": [
+                    "devices[].idleWatts",
+                    "devices[].tunerWatts"
+                  ]
+                }
               ]
             }
           ]
