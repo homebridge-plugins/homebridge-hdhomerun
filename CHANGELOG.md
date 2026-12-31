@@ -2,7 +2,7 @@
 
 All notable changes to `@homebridge-plugins/homebridge-hdhomerun` will be documented in this file.
 
-## v1.0.6 (Pending Release)
+## v1.0.6 (2026-12-31)
 
 ### Changed
 
