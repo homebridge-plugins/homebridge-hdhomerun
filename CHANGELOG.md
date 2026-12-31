@@ -8,6 +8,7 @@ All notable changes to `@homebridge-plugins/homebridge-hdhomerun` will be docume
 
 - chore(deps): update the antfu eslint config to v11
 - fix(schema): show all settings of a device, and add no empty devices on save
+- chore(deps): dependency updates
 
 ## v1.0.5 (2026-12-29)
 
