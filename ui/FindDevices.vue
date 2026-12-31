@@ -1,6 +1,6 @@
 <script setup lang="ts">
 /** Finds HDHomeRuns on the network, or at one address, and adds them to the settings. */
-import { changeConfig, errorText, getHost, request, showError, useConfig } from '@bwp91/plugin-ui-kit'
+import { ActionRow, ButtonRow, changeConfig, EmptyText, errorText, FormField, getHost, request, showError, UiCard, useConfig } from '@bwp91/plugin-ui-kit'
 import { ref } from 'vue'
 
 interface FoundDevice {
@@ -92,7 +92,7 @@ async function add(device: FoundDevice): Promise<void> {
         },
       ]
     })
-    getHost().toast.success('Added. Click Save to keep it.')
+    getHost().toast.success(`${device.name || 'HDHomeRun'} added - press Save to apply.`, 'Added To Config')
   } catch (error) {
     showError(error)
   }
@@ -100,50 +100,47 @@ async function add(device: FoundDevice): Promise<void> {
 </script>
 
 <template>
-  <section class="uk-card pb-2">
-    <h6>Find HDHomeRuns on the network</h6>
-    <p class="uk-muted uk-small mb-2">
-      With automatic discovery on, the plugin finds tuners by itself. Adding one here gives it a name and a fixed address, and keeps it even
-      with discovery off.
-    </p>
-    <button type="button" class="btn btn-primary mx-0 mb-2" :disabled="isSearching" @click="search">
-      {{ isSearching ? 'Searching…' : found ? 'Search again' : 'Search' }}
-    </button>
-    <div class="input-group">
-      <input
-        id="test-address"
-        v-model="address"
-        type="text"
-        class="form-control"
-        aria-label="Address to test"
-        placeholder="Or test an address, e.g. 192.168.1.30"
-        @keyup.enter="test"
-      >
-      <button type="button" class="btn btn-primary m-0" @click="test">
-        Test
+  <UiCard
+    title="Find HDHomeRuns"
+    text="With automatic discovery on, the plugin finds tuners by itself. Adding one here gives it a name and a fixed address, and keeps it even with discovery off."
+  >
+    <FormField v-slot="{ id }" label="Address" hint="Only needed to test one address. The search needs none.">
+      <div class="input-group">
+        <input
+          :id="id"
+          v-model="address"
+          type="text"
+          class="form-control"
+          aria-label="Address to test"
+          placeholder="192.168.1.30"
+          @keyup.enter="test"
+        >
+        <button type="button" class="btn btn-elegant" @click="test">
+          Test
+        </button>
+      </div>
+    </FormField>
+    <ButtonRow>
+      <button type="button" class="btn btn-primary" :disabled="isSearching" @click="search">
+        {{ isSearching ? 'Searching…' : 'Search' }}
       </button>
-    </div>
+    </ButtonRow>
     <div aria-live="polite">
-      <p v-if="found && !found.length" class="uk-muted uk-small mt-2 mb-0">
+      <EmptyText v-if="found && !found.length">
         No HDHomeRun answered. It may be on another subnet or VLAN: enter its address above.
-      </p>
-      <ul v-if="found?.length" class="list-group mt-2">
-        <li v-for="device in found" :key="device.deviceId" class="list-group-item d-flex justify-content-between align-items-center">
-          <div class="pe-2">
-            <div>{{ device.name || 'HDHomeRun' }} {{ device.model }}</div>
-            <div class="text-muted uk-small">
-              {{ details(device) }}
-            </div>
-          </div>
-          <span v-if="findIn(config?.devices, device)" class="badge bg-secondary badge-secondary">In settings</span>
-          <button v-else type="button" class="btn btn-primary m-0 py-1" @click="add(device)">
-            Add
-          </button>
-        </li>
+      </EmptyText>
+      <ul v-if="found?.length" class="list-group">
+        <ActionRow
+          v-for="device in found"
+          :key="device.deviceId"
+          :title="[device.name || 'HDHomeRun', device.model].filter(Boolean).join(' ')"
+          :text="details(device)"
+          button-text="Add"
+          :label="`Add ${device.name || device.deviceId}`"
+          :done="findIn(config?.devices, device) ? 'Added' : undefined"
+          @run="add(device)"
+        />
       </ul>
     </div>
-    <p class="uk-muted uk-small mt-2 mb-0">
-      After adding, review the device below and click <strong>Save</strong>; then restart Homebridge (or the child bridge).
-    </p>
-  </section>
+  </UiCard>
 </template>

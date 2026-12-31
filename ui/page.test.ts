@@ -93,7 +93,7 @@ describe('the dashboard', () => {
     ['Live', 'Tuner 1'],
     ['Recordings', 'Channels DVR not connected'],
     ['Reception', 'Reception per channel'],
-    ['Statistics', 'Tuner hours per day'],
+    ['Statistics', 'Tuner Hours per Day'],
     ['Sessions', 'Watched on'],
     ['Channels', '2 channels'],
   ])('has the part %s', async (name, words) => {
@@ -115,7 +115,7 @@ describe('the dashboard', () => {
       requests: { '/reset-stats': reset },
     })
     await click('Statistics')
-    await click('Reset statistics')
+    await click('Reset Statistics')
     expect(reset).not.toHaveBeenCalled()
     await click('Sure? Click again')
     expect(reset).toHaveBeenCalledWith({ dashboardEnabled: true, port: 8600 })
@@ -183,8 +183,8 @@ describe('find devices', () => {
     const { click, host, page, text } = await open()
     await click('Settings')
     await click('Search')
-    expect(text()).toContain('HDHomeRun DUO HDHR5-2DTID 1050ABCD · 192.168.1.30 · 2 tuners · Firmware 20250815In settings')
-    await click('Add')
+    expect(text()).toContain('HDHomeRun DUO HDHR5-2DTID 1050ABCD · 192.168.1.30 · 2 tuners · Firmware 20250815Added')
+    await click('Add HDHomeRun FLEX')
     expect(page.findAll('.list-group .badge')).toHaveLength(2)
     expect(host.save()).toEqual([
       {
@@ -214,16 +214,16 @@ describe('find devices', () => {
 
   it('tests one address', async () => {
     const probe = vi.fn(sample.requests['/probe'])
-    const { click, host, page, text } = await open({
+    const { box, click, host, text } = await open({
       config: { name: 'HDHomeRun' },
       requests: { '/probe': probe },
     })
     await click('Settings')
-    await page.find('#test-address').setValue(' 192.168.1.40 ')
+    await box('Address').setValue(' 192.168.1.40 ')
     await click('Test')
     expect(probe).toHaveBeenCalledWith({ host: '192.168.1.40' })
     expect(text()).toContain('HDHomeRun EXPAND HDHR3-4DCID 1070ABCD · 192.168.1.40 · 3 tuners')
-    await click('Add')
+    await click('Add HDHomeRun EXPAND')
     expect(host.save()[0].devices).toEqual([
       { name: 'HDHomeRun EXPAND', deviceId: '1070ABCD', host: '192.168.1.40' },
     ])
@@ -244,7 +244,7 @@ describe('find devices', () => {
     answer.mockImplementationOnce(() => {
       throw new Error('no network')
     })
-    await click('Search again')
+    await click('Search')
     expect(host.toasts).toMatchObject([
       { message: 'Search failed: no network', type: 'error' },
     ])

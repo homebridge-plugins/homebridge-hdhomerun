@@ -47,7 +47,6 @@
 
 body.standalone { margin: 0; background: var(--bg, #f4f6f9); }
 body.standalone .hdhr { background: var(--bg); min-height: 100vh; padding: 20px 16px 48px; box-sizing: border-box; }
-.hdhr.embedded { padding: 4px 0 12px; background: transparent; }
 .hdhr *, .hdhr *::before, .hdhr *::after { box-sizing: border-box; }
 .hdhr .wrap { max-width: 1180px; margin: 0 auto; }
 
@@ -64,13 +63,13 @@ body.standalone .hdhr { background: var(--bg); min-height: 100vh; padding: 20px 
 .hdhr .live.stale i { background: var(--fair); }
 
 /* tabs */
-.hdhr .tabs { display: flex; gap: 2px; border-bottom: 1px solid var(--line); margin-bottom: 18px; overflow-x: auto; }
-.hdhr .tabs button {
+.hdhr:not(.embedded) .tabs { display: flex; gap: 2px; border-bottom: 1px solid var(--line); margin-bottom: 18px; overflow-x: auto; }
+.hdhr:not(.embedded) .tabs button {
   appearance: none; border: 0; background: none; color: var(--muted); font: inherit; font-weight: 550;
   padding: 9px 14px; border-bottom: 2px solid transparent; margin-bottom: -1px; cursor: pointer; white-space: nowrap;
 }
-.hdhr .tabs button:hover { color: var(--text); }
-.hdhr .tabs button[aria-selected="true"] { color: var(--accent); border-bottom-color: var(--accent); }
+.hdhr:not(.embedded) .tabs button:hover { color: var(--text); }
+.hdhr:not(.embedded) .tabs button[aria-selected="true"] { color: var(--accent); border-bottom-color: var(--accent); }
 
 /* panels */
 .hdhr .panel { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); padding: 16px; }
@@ -176,22 +175,22 @@ body.standalone .hdhr { background: var(--bg); min-height: 100vh; padding: 20px 
 
 /* controls */
 .hdhr .toolbar { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; margin-bottom: 14px; }
-.hdhr .seg { display: inline-flex; background: var(--panel-2); border: 1px solid var(--line); border-radius: 9px; padding: 2px; }
-.hdhr .seg button { appearance: none; border: 0; background: none; font: inherit; font-size: 12.5px; font-weight: 550; color: var(--muted); padding: 5px 11px; border-radius: 7px; cursor: pointer; }
-.hdhr .seg button[aria-pressed="true"] { background: var(--panel); color: var(--text); box-shadow: var(--shadow); }
-.hdhr input[type="search"], .hdhr select {
+.hdhr:not(.embedded) .seg { display: inline-flex; background: var(--panel-2); border: 1px solid var(--line); border-radius: 9px; padding: 2px; }
+.hdhr:not(.embedded) .seg button { appearance: none; border: 0; background: none; font: inherit; font-size: 12.5px; font-weight: 550; color: var(--muted); padding: 5px 11px; border-radius: 7px; cursor: pointer; }
+.hdhr:not(.embedded) .seg button[aria-pressed="true"] { background: var(--panel); color: var(--text); box-shadow: var(--shadow); }
+.hdhr:not(.embedded) input[type="search"], .hdhr:not(.embedded) select {
   font: inherit; font-size: 13px; color: var(--text); background: var(--panel); border: 1px solid var(--line);
   border-radius: 8px; padding: 6px 10px; min-width: 0;
 }
-.hdhr input[type="search"] { width: 220px; max-width: 100%; }
-.hdhr .btn {
+.hdhr:not(.embedded) input[type="search"] { width: 220px; max-width: 100%; }
+.hdhr:not(.embedded) .btn {
   appearance: none; font: inherit; font-size: 12.5px; font-weight: 600; border-radius: 8px; padding: 6px 12px; cursor: pointer;
   border: 1px solid var(--line); background: var(--panel); color: var(--text);
 }
-.hdhr .btn:hover { border-color: var(--accent); color: var(--accent); }
-.hdhr .btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
-.hdhr .btn.danger { color: var(--poor); }
-.hdhr .btn.danger.armed { background: var(--poor); border-color: var(--poor); color: #fff; }
+.hdhr:not(.embedded) .btn:hover { border-color: var(--accent); color: var(--accent); }
+.hdhr:not(.embedded) .btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+.hdhr:not(.embedded) .btn.danger { color: var(--poor); }
+.hdhr:not(.embedded) .btn.danger.armed { background: var(--poor); border-color: var(--poor); color: #fff; }
 .hdhr .spacer { margin-left: auto; }
 
 /* bar lists */
@@ -241,6 +240,46 @@ body.standalone .hdhr { background: var(--bg); min-height: 100vh; padding: 20px 
 @media (max-width: 560px) {
   .hdhr .cols .c i { font-size: 9.5px; }
   .hdhr .tuner .num { font-size: 22px; }
-  .hdhr input[type="search"] { width: 100%; }
+  .hdhr:not(.embedded) input[type="search"] { width: 100%; }
   .hdhr .hide-sm { display: none; }
 }
+
+/* The settings page in the Homebridge UI: its buttons and boxes come from there, and the rest gets the look of that page */
+.hdhr.embedded {
+  --panel: transparent;
+  --panel-2: color-mix(in srgb, currentColor 6%, transparent);
+  --text: currentColor;
+  --accent-soft: color-mix(in srgb, var(--uk-series-1) 16%, transparent);
+  --line: var(--uk-border);
+  --muted: var(--uk-muted);
+  --faint: var(--uk-muted);
+  --accent: var(--uk-series-1);
+  --bar: var(--uk-series-1);
+  --bar-2: var(--uk-series-1-soft);
+  --good: var(--uk-good);
+  --poor: var(--uk-bad);
+  --shadow: none;
+  --radius: 6px;
+
+  color: inherit;
+  font: inherit;
+}
+.hdhr.embedded .top { justify-content: space-between; }
+.hdhr.embedded .tabs { display: flex; flex-wrap: wrap; justify-content: center; gap: 0; margin-bottom: 16px; }
+.hdhr.embedded .btn { color: #fff; padding: 4px 12px; }
+.hdhr.embedded .btn:hover { text-decoration: none; }
+.hdhr.embedded .tabs .btn:not(:first-child), .hdhr.embedded .seg .btn:not(:first-child) { border-bottom-left-radius: 0; border-top-left-radius: 0; }
+.hdhr.embedded .tabs .btn:not(:last-child), .hdhr.embedded .seg .btn:not(:last-child) { border-bottom-right-radius: 0; border-top-right-radius: 0; }
+/* The one that is chosen is dark, like the tabs of the settings page */
+.hdhr.embedded .tabs .btn[aria-selected="true"], .hdhr.embedded .seg .btn[aria-pressed="true"] { background-color: #333 !important; }
+.hdhr.embedded .seg { display: inline-flex; flex-wrap: wrap; }
+.hdhr.embedded .seg .btn { white-space: nowrap; }
+.hdhr.embedded .toolbar .form-control, .hdhr.embedded .toolbar .form-select { flex: 1 1 200px; width: auto; }
+.hdhr.embedded h2 { font-size: 1.1rem; font-weight: 600; }
+.hdhr.embedded h3 { color: inherit; font-size: inherit; font-weight: 600; letter-spacing: normal; text-transform: none; }
+.hdhr.embedded table { font-size: inherit; }
+.hdhr.embedded th { background: var(--bs-table-active-bg, rgba(0, 0, 0, .1)); color: inherit; font-size: inherit; font-weight: 400; letter-spacing: normal; text-transform: none; }
+.hdhr.embedded td { color: var(--uk-muted) !important; }
+.hdhr.embedded .tuner { border-radius: 6px; }
+.hdhr.embedded .tuner .label { letter-spacing: normal; text-transform: none; }
+.hdhr.embedded .kpi .v { font-size: 1.5rem; font-weight: 600; line-height: 1.2; }
