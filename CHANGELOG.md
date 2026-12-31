@@ -7,6 +7,7 @@ All notable changes to `@homebridge-plugins/homebridge-hdhomerun` will be docume
 ### Changed
 
 - docs: remove the dark corners around the app icon in the logo
+- chore(github): let Dependabot check for updates once a month, with small updates together
 
 ## v1.0.6 (2026-12-31)
 
