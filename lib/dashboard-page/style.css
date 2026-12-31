@@ -1,4 +1,4 @@
-/* HDHomeRun dashboard — shared by the web dashboard and the Config UI X tab */
+/* HDHomeRun dashboard — shared by the web dashboard and the settings page in the Homebridge UI */
 
 .hdhr {
   --bg: #f4f6f9;
@@ -232,10 +232,7 @@ body.standalone .hdhr { background: var(--bg); min-height: 100vh; padding: 20px 
 .hdhr .sq.fair { color: var(--fair); background: color-mix(in srgb, var(--fair) 15%, transparent); }
 .hdhr .sq.poor { color: var(--poor); background: color-mix(in srgb, var(--poor) 13%, transparent); }
 
-/* settings tab (Config UI only) */
-.hdhr .found { display: grid; gap: 8px; margin-top: 12px; }
-.hdhr .found-row { display: flex; align-items: center; gap: 12px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--panel-2); flex-wrap: wrap; }
-.hdhr .found-row .title { margin-right: auto; }
+/* small text below a table */
 .hdhr .note { font-size: 12.5px; color: var(--muted); margin-top: 10px; }
 
 @media (max-width: 760px) {

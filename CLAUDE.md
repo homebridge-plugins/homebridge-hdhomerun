@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project Overview
 
-Homebridge dynamic platform that shows SiliconDust HDHomeRun TV tuners (and, optionally, Channels DVR) in Apple Home, with a live web dashboard. It only reads from the devices; nothing it publishes can change them. Written in JavaScript (ES modules), no build step. Supports HomeKit (HAP) and, on Homebridge 2.3+ with Matter on for the bridge, Matter.
+Homebridge dynamic platform that shows SiliconDust HDHomeRun TV tuners (and, optionally, Channels DVR) in Apple Home, with a live web dashboard. It only reads from the devices; nothing it publishes can change them. Written in JavaScript (ES modules). Only the settings page has a build step. Supports HomeKit (HAP) and, on Homebridge 2.3+ with Matter on for the bridge, Matter.
 
 ## Commands
 
@@ -47,8 +47,8 @@ Registers `HDHomeRunPlatform` under the alias "HDHomeRun". The platform:
 ### Recording and Dashboard
 - `lib/recorder.js`: sessions, statistics, signal history and state files under `<storage>/hdhomerun-monitor/` (the folder name is kept from the plugin's earlier name, so existing statistics carry over)
 - `lib/stats.js`, `lib/reception.js`, `lib/energy.js`, `lib/snapshot.js`: the numbers the dashboard shows
-- `lib/dashboard.js`: the web dashboard and its JSON/server-sent-events API on port 8588
-- `lib/homebridge-ui/`: the Homebridge UI tab. `public/app.js` is shared by the tab and the standalone dashboard; escape every value from the network with `esc()`.
+- `lib/dashboard.js`: the web dashboard and its JSON/server-sent-events API on port 8588. Its page is in `lib/dashboard-page/`; escape every value from the network with `esc()`.
+- `ui/`: the settings page in the Homebridge UI, made with `@bwp91/plugin-ui-kit`. It shows the same dashboard, from `lib/dashboard-page/`. `npm run build` puts the page in `lib/homebridge-ui/public`, which is not in git. `lib/homebridge-ui/server.js` answers its requests.
 
 ## Tests
 
@@ -58,4 +58,4 @@ Registers `HDHomeRunPlatform` under the alias "HDHomeRun". The platform:
 
 ## Configuration
 
-`config.schema.json` defines the Homebridge UI form. The plugin also has a custom UI tab (`customUi`), which shows the dashboard and finds tuners on the network.
+`config.schema.json` defines the Homebridge UI form. The plugin also has its own settings page (`customUi`), which shows the dashboard and finds tuners on the network.
